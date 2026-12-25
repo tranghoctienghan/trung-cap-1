@@ -1093,57 +1093,7 @@
     }
   }
 
-  
-  /* Course sibling navigation bar (Method B - Trung cấp 1) */
-  .course-nav-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 14px 0;
-    padding: 8px 10px;
-    border-radius: 12px;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-  }
-  .course-nav-pill {
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 36px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 1px solid var(--card-border);
-    background: var(--bg-subtle);
-    color: var(--ink-soft);
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: all 0.15s ease;
-  }
-  .course-nav-pill:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-  .course-nav-pill.is-active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
-  }
-  .course-nav-pill.is-home {
-    margin-right: auto;
-    background: var(--card);
-  }
-  @media (max-width: 640px) {
-    .course-nav-pill { min-height: 44px; padding: 0 12px; font-size: 13px; }
-    .course-nav-pill.is-home { margin-right: 0; }
-  }
   @media print {
-    .course-nav-bar { display: none !important; }
-  }
-
-@media print {
     body { background: #FFFFFF !important; color: #000000 !important; font-size: 12pt; }
     .app-header, .unit-actions, .q-actions, .audio-btn, .bank-audio, .submit-card, .toast, .audio-notice, .app-footer, .passage-toolbar {
       display: none !important;
@@ -1228,7 +1178,6 @@
 </header>
 
 <main class="container">
-  <nav class="course-nav-bar" aria-label="Điều hướng Bài 02"><a class="course-nav-pill is-home" href="../">← Trung cấp 1</a><a class="course-nav-pill is-active" href="./tu-vung.html">📘 Từ vựng</a><a class="course-nav-pill" href="./ngu-phap.html">📝 Ngữ pháp</a><a class="course-nav-pill" href="./doc.html">📖 Đọc hiểu</a></nav>
   <div class="audio-notice" id="audioNotice" role="status">
     ⚠️ Thiết bị/trình duyệt hiện chưa sẵn sàng giọng đọc tiếng Hàn (<code>ko-KR</code>). Bạn có thể mở trên Chrome, Edge hoặc Safari để nghe phát âm rõ hơn.
   </div>
