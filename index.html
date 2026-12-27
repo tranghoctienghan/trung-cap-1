@@ -72,7 +72,7 @@
     padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, calc(16px + env(safe-area-inset-right, 0px))) 12px max(16px, calc(16px + env(safe-area-inset-left, 0px)));
   }
   .hub-header-inner {
-    max-width: 960px;
+    max-width: 1080px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -128,7 +128,7 @@
   .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
 
   .container {
-    max-width: 960px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 18px max(16px, calc(16px + env(safe-area-inset-right, 0px))) calc(48px + env(safe-area-inset-bottom, 0px)) max(16px, calc(16px + env(safe-area-inset-left, 0px)));
   }
@@ -206,6 +206,45 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
+  .part-list.has-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .part-list.has-4 .part-btn {
+    padding: 10px 11px;
+    font-size: 13.5px;
+    gap: 8px;
+  }
+  .part-btn.is-flash {
+    background: #FBF3E2;
+    border-color: #E8CA8C;
+  }
+  .part-btn.is-flash .part-prog {
+    color: #9A6700;
+  }
+  .part-btn.is-flash:hover {
+    background: #C48F36;
+    border-color: #C48F36;
+    color: #FFFFFF;
+  }
+  [data-theme="dark"] .part-btn.is-flash {
+    background: rgba(226, 179, 95, 0.14);
+    border-color: rgba(226, 179, 95, 0.42);
+  }
+  [data-theme="dark"] .part-btn.is-flash .part-prog {
+    color: #E2B35F;
+  }
+  [data-theme="dark"] .part-btn.is-flash:hover {
+    background: #E2B35F;
+    border-color: #E2B35F;
+    color: #0D171C;
+  }
+  .part-btn.is-flash.is-done {
+    background: var(--success-soft);
+    border-color: var(--success-border);
+  }
+  .part-btn.is-flash.is-done .part-prog {
+    color: var(--success);
+  }
   .part-btn {
     text-decoration: none;
     display: flex;
@@ -256,9 +295,12 @@
     color: var(--muted);
   }
 
+  @media (max-width: 960px) {
+    .part-list.has-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 720px) {
     .hub-header { position: relative; }
-    .part-list { grid-template-columns: 1fr; }
+    .part-list, .part-list.has-4 { grid-template-columns: 1fr; }
     .theme-btn { min-height: 44px; }
     .part-btn { min-height: 52px; }
   }
@@ -287,7 +329,7 @@
   <main class="container">
     <div class="overview-card">
       <div class="ov-row">
-        <span class="ov-title">Tiến độ Trung cấp 1 (Bài 01 – Bài 10 · 30 bài tập)</span>
+        <span class="ov-title">Tiến độ Trung cấp 1 (Bài 01 – Bài 10 · 30 bài tập + 1 bộ Flashcard)</span>
         <span class="ov-val" id="ovText">0 / 613 câu (0%)</span>
       </div>
       <div class="ov-track"><div class="ov-fill" id="ovFill"></div></div>
@@ -321,22 +363,25 @@
           <div>
             <div class="lesson-num-row">
               <span class="badge-live">● Đang mở</span>
-              <span class="lesson-count">59 câu</span>
+              <span class="lesson-count">59 câu · 50 thẻ</span>
             </div>
             <h2 class="lesson-title">Bài 02 · 02 대인 관계</h2>
             <p class="lesson-sub">Quan hệ xã hội</p>
           </div>
         </div>
-        <div class="part-list">
+        <div class="part-list has-4">
           <a class="part-btn" href="./bai-02/tu-vung.html">
-            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Từ vựng</span></span>
             <span class="part-prog" id="prog_tc1_02_tu-vung">0/19</span>
           </a><a class="part-btn" href="./bai-02/ngu-phap.html">
-            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Ngữ pháp</span></span>
             <span class="part-prog" id="prog_tc1_02_ngu-phap">0/30</span>
           </a><a class="part-btn" href="./bai-02/doc.html">
-            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Đọc hiểu</span></span>
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Đọc hiểu</span></span>
             <span class="part-prog" id="prog_tc1_02_doc">0/10</span>
+          </a><a class="part-btn is-flash" href="./bai-02/flashcards.html">
+            <span class="part-left"><span class="part-icon">🃏</span><span class="part-title">Flashcard</span></span>
+            <span class="part-prog" id="prog_tc1_02_flashcards">0/50</span>
           </a>
         </div>
       </article><article class="lesson-card is-live">
@@ -531,7 +576,7 @@
   </main>
 
 <script>
-const TRACKED_PARTS = [{"key": "korean_tc1_bai01_tuvung_v1", "total": 19, "id": "tc1_01_tu-vung"}, {"key": "korean_tc1_bai01_nguphap_v1", "total": 35, "id": "tc1_01_ngu-phap"}, {"key": "korean_tc1_bai01_tapdoc_v1", "total": 10, "id": "tc1_01_tap-doc"}, {"key": "korean_tc1_bai2_tuvung_v1", "total": 19, "id": "tc1_02_tu-vung"}, {"key": "korean_tc1_bai2_nguphap_v1", "total": 30, "id": "tc1_02_ngu-phap"}, {"key": "korean_tc1_bai2_dochieu_v1", "total": 10, "id": "tc1_02_doc"}, {"key": "korean_tc1_bai03_tuvung_v1", "total": 17, "id": "tc1_03_tu-vung"}, {"key": "korean_tc1_bai03_nguphap_v1", "total": 36, "id": "tc1_03_ngu-phap"}, {"key": "korean_tc1_bai03_tapdoc_v1", "total": 10, "id": "tc1_03_tap-doc"}, {"key": "korean_tc1_bai04_tuvung_v1", "total": 18, "id": "tc1_04_tu-vung"}, {"key": "korean_tc1_bai04_nguphap_v1", "total": 28, "id": "tc1_04_ngu-phap"}, {"key": "korean_tc1_bai04_tapdoc_v1", "total": 10, "id": "tc1_04_tap-doc"}, {"key": "korean_tc1_bai05_tuvung_v1", "total": 18, "id": "tc1_05_tu-vung"}, {"key": "korean_tc1_bai05_nguphap_v1", "total": 35, "id": "tc1_05_ngu-phap"}, {"key": "korean_tc1_bai05_tapdoc_v1", "total": 11, "id": "tc1_05_tap-doc"}, {"key": "korean_tc1_bai06_tuvung_v1", "total": 20, "id": "tc1_06_tu-vung"}, {"key": "korean_tc1_bai06_nguphap_v1", "total": 24, "id": "tc1_06_ngu-phap"}, {"key": "korean_tc1_bai06_tapdoc_v1", "total": 10, "id": "tc1_06_tap-doc"}, {"key": "korean_tc1_bai07_tuvung_v1", "total": 20, "id": "tc1_07_tu-vung"}, {"key": "korean_tc1_bai07_nguphap_v1", "total": 35, "id": "tc1_07_ngu-phap"}, {"key": "korean_tc1_bai07_tapdoc_v1", "total": 11, "id": "tc1_07_tap-doc"}, {"key": "korean_tc1_bai08_tuvung_v1", "total": 18, "id": "tc1_08_tu-vung"}, {"key": "korean_tc1_bai08_nguphap_v1", "total": 35, "id": "tc1_08_ngu-phap"}, {"key": "korean_tc1_bai08_tapdoc_v1", "total": 11, "id": "tc1_08_tap-doc"}, {"key": "korean_tc1_bai09_tuvung_v1", "total": 19, "id": "tc1_09_tu-vung"}, {"key": "korean_tc1_bai09_nguphap_v1", "total": 38, "id": "tc1_09_ngu-phap"}, {"key": "korean_tc1_bai09_tapdoc_v1", "total": 9, "id": "tc1_09_tap-doc"}, {"key": "korean_tc1_bai10_tuvung_v1", "total": 19, "id": "tc1_10_tu-vung"}, {"key": "korean_tc1_bai10_nguphap_v1", "total": 28, "id": "tc1_10_ngu-phap"}, {"key": "korean_tc1_bai10_tapdoc_v1", "total": 10, "id": "tc1_10_tap-doc"}];
+const TRACKED_PARTS = [{"key": "korean_tc1_bai01_tuvung_v1", "total": 19, "id": "tc1_01_tu-vung"}, {"key": "korean_tc1_bai01_nguphap_v1", "total": 35, "id": "tc1_01_ngu-phap"}, {"key": "korean_tc1_bai01_tapdoc_v1", "total": 10, "id": "tc1_01_tap-doc"}, {"key": "korean_tc1_bai2_tuvung_v1", "total": 19, "id": "tc1_02_tu-vung"}, {"key": "korean_tc1_bai2_nguphap_v1", "total": 30, "id": "tc1_02_ngu-phap"}, {"key": "korean_tc1_bai2_dochieu_v1", "total": 10, "id": "tc1_02_doc"}, {"key": "bai2_tc1_flashcards_v1", "total": 50, "id": "tc1_02_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai03_tuvung_v1", "total": 17, "id": "tc1_03_tu-vung"}, {"key": "korean_tc1_bai03_nguphap_v1", "total": 36, "id": "tc1_03_ngu-phap"}, {"key": "korean_tc1_bai03_tapdoc_v1", "total": 10, "id": "tc1_03_tap-doc"}, {"key": "korean_tc1_bai04_tuvung_v1", "total": 18, "id": "tc1_04_tu-vung"}, {"key": "korean_tc1_bai04_nguphap_v1", "total": 28, "id": "tc1_04_ngu-phap"}, {"key": "korean_tc1_bai04_tapdoc_v1", "total": 10, "id": "tc1_04_tap-doc"}, {"key": "korean_tc1_bai05_tuvung_v1", "total": 18, "id": "tc1_05_tu-vung"}, {"key": "korean_tc1_bai05_nguphap_v1", "total": 35, "id": "tc1_05_ngu-phap"}, {"key": "korean_tc1_bai05_tapdoc_v1", "total": 11, "id": "tc1_05_tap-doc"}, {"key": "korean_tc1_bai06_tuvung_v1", "total": 20, "id": "tc1_06_tu-vung"}, {"key": "korean_tc1_bai06_nguphap_v1", "total": 24, "id": "tc1_06_ngu-phap"}, {"key": "korean_tc1_bai06_tapdoc_v1", "total": 10, "id": "tc1_06_tap-doc"}, {"key": "korean_tc1_bai07_tuvung_v1", "total": 20, "id": "tc1_07_tu-vung"}, {"key": "korean_tc1_bai07_nguphap_v1", "total": 35, "id": "tc1_07_ngu-phap"}, {"key": "korean_tc1_bai07_tapdoc_v1", "total": 11, "id": "tc1_07_tap-doc"}, {"key": "korean_tc1_bai08_tuvung_v1", "total": 18, "id": "tc1_08_tu-vung"}, {"key": "korean_tc1_bai08_nguphap_v1", "total": 35, "id": "tc1_08_ngu-phap"}, {"key": "korean_tc1_bai08_tapdoc_v1", "total": 11, "id": "tc1_08_tap-doc"}, {"key": "korean_tc1_bai09_tuvung_v1", "total": 19, "id": "tc1_09_tu-vung"}, {"key": "korean_tc1_bai09_nguphap_v1", "total": 38, "id": "tc1_09_ngu-phap"}, {"key": "korean_tc1_bai09_tapdoc_v1", "total": 9, "id": "tc1_09_tap-doc"}, {"key": "korean_tc1_bai10_tuvung_v1", "total": 19, "id": "tc1_10_tu-vung"}, {"key": "korean_tc1_bai10_nguphap_v1", "total": 28, "id": "tc1_10_ngu-phap"}, {"key": "korean_tc1_bai10_tapdoc_v1", "total": 10, "id": "tc1_10_tap-doc"}];
 const HUB_THEME_KEY = 'tranghoctienghan_hub_theme';
 
 function applyHubTheme(theme) {
@@ -547,19 +592,27 @@ function refreshProgress() {
   let totalDone = 0;
   let totalAll = 0;
   TRACKED_PARTS.forEach(pt => {
-    totalAll += pt.total;
     let done = 0;
     try {
       const raw = localStorage.getItem(pt.key);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.results && typeof parsed.results === 'object') {
+        if (pt.type === 'flashcard') {
+          const vCount = parsed && parsed.vocabRatings && typeof parsed.vocabRatings === 'object'
+            ? Object.values(parsed.vocabRatings).filter(v => v === 'mastered').length : 0;
+          const gCount = parsed && parsed.gcardRatings && typeof parsed.gcardRatings === 'object'
+            ? Object.values(parsed.gcardRatings).filter(v => v === 'mastered').length : 0;
+          done = Math.min(vCount + gCount, pt.total);
+        } else if (parsed && parsed.results && typeof parsed.results === 'object') {
           done = Object.values(parsed.results).filter(r => r && r.status === 'correct').length;
           if (done > pt.total) done = pt.total;
         }
       }
     } catch (e) {}
-    totalDone += done;
+    if (pt.type !== 'flashcard') {
+      totalAll += pt.total;
+      totalDone += done;
+    }
     const el = document.getElementById('prog_' + pt.id);
     if (el) {
       el.textContent = done + '/' + pt.total + (done === pt.total ? ' ✓' : '');
