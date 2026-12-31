@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trung-cap-1-pwa-v6';
+const CACHE_NAME = 'trung-cap-1-pwa-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
