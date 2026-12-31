@@ -72,7 +72,7 @@
     padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, calc(16px + env(safe-area-inset-right, 0px))) 12px max(16px, calc(16px + env(safe-area-inset-left, 0px)));
   }
   .hub-header-inner {
-    max-width: 1080px;
+    max-width: 1160px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -128,7 +128,7 @@
   .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
 
   .container {
-    max-width: 1080px;
+    max-width: 1160px;
     margin: 0 auto;
     padding: 18px max(16px, calc(16px + env(safe-area-inset-right, 0px))) calc(48px + env(safe-area-inset-bottom, 0px)) max(16px, calc(16px + env(safe-area-inset-left, 0px)));
   }
@@ -214,6 +214,45 @@
     font-size: 13.5px;
     gap: 8px;
   }
+  .part-list.has-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .part-list.has-5 .part-btn {
+    padding: 10px 10px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .part-btn.is-write {
+    background: #F3EEFF;
+    border-color: #CBB8FA;
+  }
+  .part-btn.is-write .part-prog {
+    color: #6D28D9;
+  }
+  .part-btn.is-write:hover {
+    background: #6D28D9;
+    border-color: #6D28D9;
+    color: #FFFFFF;
+  }
+  [data-theme="dark"] .part-btn.is-write {
+    background: rgba(167, 139, 250, 0.14);
+    border-color: rgba(167, 139, 250, 0.42);
+  }
+  [data-theme="dark"] .part-btn.is-write .part-prog {
+    color: #C4B5FD;
+  }
+  [data-theme="dark"] .part-btn.is-write:hover {
+    background: #A78BFA;
+    border-color: #A78BFA;
+    color: #0D171C;
+  }
+  .part-btn.is-write.is-done {
+    background: var(--success-soft);
+    border-color: var(--success-border);
+  }
+  .part-btn.is-write.is-done .part-prog {
+    color: var(--success);
+  }
   .part-btn.is-flash {
     background: #FBF3E2;
     border-color: #E8CA8C;
@@ -297,10 +336,11 @@
 
   @media (max-width: 960px) {
     .part-list.has-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .part-list.has-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
     .hub-header { position: relative; }
-    .part-list, .part-list.has-4 { grid-template-columns: 1fr; }
+    .part-list, .part-list.has-4, .part-list.has-5 { grid-template-columns: 1fr; }
     .theme-btn { min-height: 44px; }
     .part-btn { min-height: 52px; }
   }
@@ -329,7 +369,7 @@
   <main class="container">
     <div class="overview-card">
       <div class="ov-row">
-        <span class="ov-title">Tiến độ Trung cấp 1 (Bài 01 – Bài 10 · 30 bài tập + 9 bộ Flashcard)</span>
+        <span class="ov-title">Tiến độ Trung cấp 1 (Bài 01 – Bài 10 · 30 bài tập + 9 bộ Flashcard + 1 Luyện viết)</span>
         <span class="ov-val" id="ovText">0 / 613 câu (0%)</span>
       </div>
       <div class="ov-track"><div class="ov-fill" id="ovFill"></div></div>
@@ -392,13 +432,13 @@
           <div>
             <div class="lesson-num-row">
               <span class="badge-live">● Đang mở</span>
-              <span class="lesson-count">63 câu · 34 thẻ</span>
+              <span class="lesson-count">63 câu · 34 thẻ · 15 viết</span>
             </div>
             <h2 class="lesson-title">Bài 03 · 03 건강</h2>
             <p class="lesson-sub">Sức khỏe</p>
           </div>
         </div>
-        <div class="part-list has-4">
+        <div class="part-list has-5">
           <a class="part-btn" href="./bai-03/tu-vung.html">
             <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Từ vựng</span></span>
             <span class="part-prog" id="prog_tc1_03_tu-vung">0/17</span>
@@ -411,6 +451,9 @@
           </a><a class="part-btn is-flash" href="./bai-03/flashcards.html">
             <span class="part-left"><span class="part-icon">🃏</span><span class="part-title">Flashcard</span></span>
             <span class="part-prog" id="prog_tc1_03_flashcards">0/34</span>
+          </a><a class="part-btn is-write" href="./bai-03/luyen-viet.html">
+            <span class="part-left"><span class="part-icon">✍️</span><span class="part-title">Luyện viết</span></span>
+            <span class="part-prog" id="prog_tc1_03_luyen-viet">0/15</span>
           </a>
         </div>
       </article><article class="lesson-card is-live">
@@ -600,7 +643,7 @@
   </main>
 
 <script>
-const TRACKED_PARTS = [{"key": "korean_tc1_bai01_tuvung_v1", "total": 19, "id": "tc1_01_tu-vung"}, {"key": "korean_tc1_bai01_nguphap_v1", "total": 35, "id": "tc1_01_ngu-phap"}, {"key": "korean_tc1_bai01_tapdoc_v1", "total": 10, "id": "tc1_01_tap-doc"}, {"key": "bai1_tc1_flashcards_v1", "total": 51, "id": "tc1_01_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai2_tuvung_v1", "total": 19, "id": "tc1_02_tu-vung"}, {"key": "korean_tc1_bai2_nguphap_v1", "total": 30, "id": "tc1_02_ngu-phap"}, {"key": "korean_tc1_bai2_dochieu_v1", "total": 10, "id": "tc1_02_doc"}, {"key": "bai2_tc1_flashcards_v1", "total": 50, "id": "tc1_02_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai03_tuvung_v1", "total": 17, "id": "tc1_03_tu-vung"}, {"key": "korean_tc1_bai03_nguphap_v1", "total": 36, "id": "tc1_03_ngu-phap"}, {"key": "korean_tc1_bai03_tapdoc_v1", "total": 10, "id": "tc1_03_tap-doc"}, {"key": "bai3_tc1_flashcards_v1", "total": 34, "id": "tc1_03_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai04_tuvung_v1", "total": 18, "id": "tc1_04_tu-vung"}, {"key": "korean_tc1_bai04_nguphap_v1", "total": 28, "id": "tc1_04_ngu-phap"}, {"key": "korean_tc1_bai04_tapdoc_v1", "total": 10, "id": "tc1_04_tap-doc"}, {"key": "bai4_tc1_flashcards_v1", "total": 55, "id": "tc1_04_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai05_tuvung_v1", "total": 18, "id": "tc1_05_tu-vung"}, {"key": "korean_tc1_bai05_nguphap_v1", "total": 35, "id": "tc1_05_ngu-phap"}, {"key": "korean_tc1_bai05_tapdoc_v1", "total": 11, "id": "tc1_05_tap-doc"}, {"key": "bai5_tc1_flashcards_v1", "total": 42, "id": "tc1_05_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai06_tuvung_v1", "total": 20, "id": "tc1_06_tu-vung"}, {"key": "korean_tc1_bai06_nguphap_v1", "total": 24, "id": "tc1_06_ngu-phap"}, {"key": "korean_tc1_bai06_tapdoc_v1", "total": 10, "id": "tc1_06_tap-doc"}, {"key": "bai6_tc1_flashcards_v1", "total": 47, "id": "tc1_06_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai07_tuvung_v1", "total": 20, "id": "tc1_07_tu-vung"}, {"key": "korean_tc1_bai07_nguphap_v1", "total": 35, "id": "tc1_07_ngu-phap"}, {"key": "korean_tc1_bai07_tapdoc_v1", "total": 11, "id": "tc1_07_tap-doc"}, {"key": "bai7_tc1_flashcards_v1", "total": 50, "id": "tc1_07_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai08_tuvung_v1", "total": 18, "id": "tc1_08_tu-vung"}, {"key": "korean_tc1_bai08_nguphap_v1", "total": 35, "id": "tc1_08_ngu-phap"}, {"key": "korean_tc1_bai08_tapdoc_v1", "total": 11, "id": "tc1_08_tap-doc"}, {"key": "bai8_tc1_flashcards_v1", "total": 36, "id": "tc1_08_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai09_tuvung_v1", "total": 19, "id": "tc1_09_tu-vung"}, {"key": "korean_tc1_bai09_nguphap_v1", "total": 38, "id": "tc1_09_ngu-phap"}, {"key": "korean_tc1_bai09_tapdoc_v1", "total": 9, "id": "tc1_09_tap-doc"}, {"key": "bai9_tc1_flashcards_v1", "total": 49, "id": "tc1_09_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai10_tuvung_v1", "total": 19, "id": "tc1_10_tu-vung"}, {"key": "korean_tc1_bai10_nguphap_v1", "total": 28, "id": "tc1_10_ngu-phap"}, {"key": "korean_tc1_bai10_tapdoc_v1", "total": 10, "id": "tc1_10_tap-doc"}];
+const TRACKED_PARTS = [{"key": "korean_tc1_bai01_tuvung_v1", "total": 19, "id": "tc1_01_tu-vung"}, {"key": "korean_tc1_bai01_nguphap_v1", "total": 35, "id": "tc1_01_ngu-phap"}, {"key": "korean_tc1_bai01_tapdoc_v1", "total": 10, "id": "tc1_01_tap-doc"}, {"key": "bai1_tc1_flashcards_v1", "total": 51, "id": "tc1_01_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai2_tuvung_v1", "total": 19, "id": "tc1_02_tu-vung"}, {"key": "korean_tc1_bai2_nguphap_v1", "total": 30, "id": "tc1_02_ngu-phap"}, {"key": "korean_tc1_bai2_dochieu_v1", "total": 10, "id": "tc1_02_doc"}, {"key": "bai2_tc1_flashcards_v1", "total": 50, "id": "tc1_02_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai03_tuvung_v1", "total": 17, "id": "tc1_03_tu-vung"}, {"key": "korean_tc1_bai03_nguphap_v1", "total": 36, "id": "tc1_03_ngu-phap"}, {"key": "korean_tc1_bai03_tapdoc_v1", "total": 10, "id": "tc1_03_tap-doc"}, {"key": "bai3_tc1_flashcards_v1", "total": 34, "id": "tc1_03_flashcards", "type": "flashcard"}, {"key": "bai3_suc_khoe_luyen_dich_v1", "total": 15, "id": "tc1_03_luyen-viet", "type": "writing"}, {"key": "korean_tc1_bai04_tuvung_v1", "total": 18, "id": "tc1_04_tu-vung"}, {"key": "korean_tc1_bai04_nguphap_v1", "total": 28, "id": "tc1_04_ngu-phap"}, {"key": "korean_tc1_bai04_tapdoc_v1", "total": 10, "id": "tc1_04_tap-doc"}, {"key": "bai4_tc1_flashcards_v1", "total": 55, "id": "tc1_04_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai05_tuvung_v1", "total": 18, "id": "tc1_05_tu-vung"}, {"key": "korean_tc1_bai05_nguphap_v1", "total": 35, "id": "tc1_05_ngu-phap"}, {"key": "korean_tc1_bai05_tapdoc_v1", "total": 11, "id": "tc1_05_tap-doc"}, {"key": "bai5_tc1_flashcards_v1", "total": 42, "id": "tc1_05_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai06_tuvung_v1", "total": 20, "id": "tc1_06_tu-vung"}, {"key": "korean_tc1_bai06_nguphap_v1", "total": 24, "id": "tc1_06_ngu-phap"}, {"key": "korean_tc1_bai06_tapdoc_v1", "total": 10, "id": "tc1_06_tap-doc"}, {"key": "bai6_tc1_flashcards_v1", "total": 47, "id": "tc1_06_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai07_tuvung_v1", "total": 20, "id": "tc1_07_tu-vung"}, {"key": "korean_tc1_bai07_nguphap_v1", "total": 35, "id": "tc1_07_ngu-phap"}, {"key": "korean_tc1_bai07_tapdoc_v1", "total": 11, "id": "tc1_07_tap-doc"}, {"key": "bai7_tc1_flashcards_v1", "total": 50, "id": "tc1_07_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai08_tuvung_v1", "total": 18, "id": "tc1_08_tu-vung"}, {"key": "korean_tc1_bai08_nguphap_v1", "total": 35, "id": "tc1_08_ngu-phap"}, {"key": "korean_tc1_bai08_tapdoc_v1", "total": 11, "id": "tc1_08_tap-doc"}, {"key": "bai8_tc1_flashcards_v1", "total": 36, "id": "tc1_08_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai09_tuvung_v1", "total": 19, "id": "tc1_09_tu-vung"}, {"key": "korean_tc1_bai09_nguphap_v1", "total": 38, "id": "tc1_09_ngu-phap"}, {"key": "korean_tc1_bai09_tapdoc_v1", "total": 9, "id": "tc1_09_tap-doc"}, {"key": "bai9_tc1_flashcards_v1", "total": 49, "id": "tc1_09_flashcards", "type": "flashcard"}, {"key": "korean_tc1_bai10_tuvung_v1", "total": 19, "id": "tc1_10_tu-vung"}, {"key": "korean_tc1_bai10_nguphap_v1", "total": 28, "id": "tc1_10_ngu-phap"}, {"key": "korean_tc1_bai10_tapdoc_v1", "total": 10, "id": "tc1_10_tap-doc"}];
 const HUB_THEME_KEY = 'tranghoctienghan_hub_theme';
 
 function applyHubTheme(theme) {
@@ -627,13 +670,17 @@ function refreshProgress() {
           const gCount = parsed && parsed.gcardRatings && typeof parsed.gcardRatings === 'object'
             ? Object.values(parsed.gcardRatings).filter(v => v === 'mastered').length : 0;
           done = Math.min(vCount + gCount, pt.total);
+        } else if (pt.type === 'writing') {
+          done = parsed && parsed.selfSolved && typeof parsed.selfSolved === 'object'
+            ? Object.values(parsed.selfSolved).filter(Boolean).length : 0;
+          if (done > pt.total) done = pt.total;
         } else if (parsed && parsed.results && typeof parsed.results === 'object') {
           done = Object.values(parsed.results).filter(r => r && r.status === 'correct').length;
           if (done > pt.total) done = pt.total;
         }
       }
     } catch (e) {}
-    if (pt.type !== 'flashcard') {
+    if (pt.type !== 'flashcard' && pt.type !== 'writing') {
       totalAll += pt.total;
       totalDone += done;
     }
